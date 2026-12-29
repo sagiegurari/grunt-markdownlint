@@ -1,5 +1,11 @@
 'use strict';
 
+/**
+ * Registers markdownlint as a Grunt task.
+ *
+ * @module grunt-markdownlint
+ */
+
 const Linter = require('./linter');
 
 /**
@@ -12,12 +18,16 @@ const Linter = require('./linter');
  */
 module.exports = function registerTask(grunt) {
     const runTask = function runTask() {
-        //load first time only when actually invoked
-        const markdownlint = require('markdownlint');
+        const done = this.async();
+        const taskContext = this;
 
-        /*eslint-disable no-invalid-this*/
-        Linter.prototype.run.call(this, grunt, markdownlint);
-        /*eslint-enable no-invalid-this*/
+        import('markdownlint/async')
+            .then(function onMarkdownlintLoaded(markdownlint) {
+                Linter.prototype.run.call(taskContext, grunt, markdownlint.lint, done);
+            }, function onMarkdownlintLoadError(error) {
+                grunt.fail.warn(error);
+                done(false);
+            });
     };
 
     grunt.registerMultiTask('markdownlint', runTask);

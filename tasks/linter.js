@@ -51,11 +51,12 @@ function Linter() {
  * @public
  * @param {Object} grunt - The grunt object
  * @param {function} markdownlint - The markdownlint library
+ * @param {function} [taskDone] - The task completion callback
  */
-Linter.prototype.run = function (grunt, markdownlint) {
+Linter.prototype.run = function (grunt, markdownlint, taskDone) {
     const self = this;
 
-    const done = self.async();
+    const done = taskDone || self.async();
 
     const data = self.options({});
 

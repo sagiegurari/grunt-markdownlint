@@ -72,6 +72,8 @@ In order to use this library, just run the following npm install command:
 npm install --save-dev grunt-markdownlint
 ```
 
+This library requires Node.js 20.19.0+, 22.13.0+, or 24+.
+
 ## API Documentation
 See full docs at: [API Docs](docs/api.md)
 
