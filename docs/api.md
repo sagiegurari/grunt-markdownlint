@@ -1,3 +1,23 @@
+## Modules
+
+<dl>
+<dt><a href="#module_grunt-markdownlint">grunt-markdownlint</a></dt>
+<dd><p>Registers markdownlint as a Grunt task.</p>
+</dd>
+</dl>
+
+## Classes
+
+<dl>
+<dt><a href="#Linter">Linter</a></dt>
+<dd></dd>
+</dl>
+
+<a name="module_grunt-markdownlint"></a>
+
+## grunt-markdownlint
+Registers markdownlint as a Grunt task.
+
 <a name="Linter"></a>
 
 ## Linter
@@ -7,7 +27,7 @@
 
 * [Linter](#Linter)
     * [new Linter()](#new_Linter_new)
-    * [#run(grunt, markdownlint)](#Linter+run)
+    * [#run(grunt, markdownlint, [taskDone])](#Linter+run)
 
 <a name="new_Linter_new"></a>
 
@@ -45,7 +65,7 @@ grunt.registerTask('default', ['markdownlint']);
 ````
 <a name="Linter+run"></a>
 
-### Linter#run(grunt, markdownlint)
+### Linter#run(grunt, markdownlint, [taskDone])
 Runs the markdown linting task.
 
 **Access**: public  
@@ -54,4 +74,5 @@ Runs the markdown linting task.
 | --- | --- | --- |
 | grunt | <code>Object</code> | The grunt object |
 | markdownlint | <code>function</code> | The markdownlint library |
+| [taskDone] | <code>function</code> | The task completion callback |
 

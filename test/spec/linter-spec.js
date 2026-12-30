@@ -1,8 +1,12 @@
 'use strict';
 
-const chai = require('chai');
-const assert = chai.assert;
 const Linter = require('../../tasks/linter');
+
+let assert;
+
+before(async function () {
+    assert = (await import('chai')).assert;
+});
 
 describe('Linter', function () {
     describe('run', function () {

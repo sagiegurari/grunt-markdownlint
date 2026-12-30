@@ -1,8 +1,12 @@
 'use strict';
 
-const chai = require('chai');
-const assert = chai.assert;
 const task = require('../../tasks/grunt-markdownlint');
+
+let assert;
+
+before(async function () {
+    assert = (await import('chai')).assert;
+});
 
 describe('Grunt Markdownlint', function () {
     it('register', function (done) {

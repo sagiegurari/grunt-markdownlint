@@ -1,0 +1,44 @@
+name: Publish
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Package version to publish
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: npm-publish
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          registry-url: https://registry.npmjs.org
+      - name: Verify release version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          REQUESTED_VERSION: ${{ inputs.version }}
+          REF: ${{ github.ref }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "$EVENT_NAME" = release ]; then
+            test "$RELEASE_TAG" = "v$VERSION"
+          else
+            test "$REF" = refs/heads/master
+            test "$REQUESTED_VERSION" = "$VERSION"
+          fi
+      - run: npm install --global npm@11.21.3
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run jstest
+      - run: npm publish --provenance --access public
