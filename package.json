@@ -50,7 +50,7 @@
     "prepublishOnly": "npm run lint && npm run jstest"
   },
   "dependencies": {
-    "markdownlint": "^0.40.0"
+    "markdownlint": "^0.42.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
