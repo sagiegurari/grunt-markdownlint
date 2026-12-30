@@ -201,6 +201,22 @@ describe('Linter', function () {
             });
         });
 
+        it('ignores the removed resultVersion option and accepts clean results', function (done) {
+            const linter = create({
+                resultVersion: 3
+            }, ['clean.md']);
+
+            linter.run(grunt, function (options, callback) {
+                assert.notProperty(options, 'resultVersion');
+                callback(null, {
+                    'clean.md': []
+                });
+            }, function (valid) {
+                assert.isTrue(valid);
+                done();
+            });
+        });
+
         it('lint error', function (done) {
             let lintCalled = false;
             let warnCalled = false;
@@ -217,8 +233,9 @@ describe('Linter', function () {
 
             linter.run({
                 fail: {
-                    warn() {
+                    warn(message) {
                         assert.isTrue(lintCalled);
+                        assert.include(message, 'Error: test');
                         warnCalled = true;
                     }
                 }
@@ -237,13 +254,12 @@ describe('Linter', function () {
         it('lint result data', function (done) {
             let lintCalled = false;
             let warnCalled = false;
-            let toStringCalled = false;
             const linter = create();
 
             linter.async = function () {
                 return function (valid) {
                     assert.isTrue(warnCalled);
-                    assert.isTrue(valid);
+                    assert.isFalse(valid);
 
                     done();
                 };
@@ -251,9 +267,11 @@ describe('Linter', function () {
 
             linter.run({
                 fail: {
-                    warn() {
+                    warn(message) {
                         assert.isTrue(lintCalled);
-                        assert.isTrue(toStringCalled);
+                        assert.equal(message, '\nfirst.md:2 MD013/line-length Line length ' +
+                            '[Detail: Expected: 80; Actual: 100] [Context: long line]\n' +
+                            'second.md:1 MD018/no-missing-space-atx No space after hash\n');
                         warnCalled = true;
                     }
                 }
@@ -266,13 +284,45 @@ describe('Linter', function () {
                 });
 
                 callback(null, {
-                    toString() {
-                        toStringCalled = true;
-
-                        return 'test error';
-                    }
+                    'first.md': [{
+                        lineNumber: 2,
+                        ruleNames: ['MD013', 'line-length'],
+                        ruleDescription: 'Line length',
+                        errorDetail: 'Expected: 80; Actual: 100',
+                        errorContext: 'long line'
+                    }],
+                    'clean.md': [],
+                    'second.md': [{
+                        lineNumber: 1,
+                        ruleNames: ['MD018', 'no-missing-space-atx'],
+                        ruleDescription: 'No space after hash',
+                        errorDetail: null,
+                        errorContext: null
+                    }]
                 });
             });
+        });
+
+        it('completes with failure even when grunt.fail.warn throws', function () {
+            const linter = create();
+            const warning = new Error('warning');
+            let completed = false;
+
+            assert.throws(function () {
+                linter.run({
+                    fail: {
+                        warn() {
+                            throw warning;
+                        }
+                    }
+                }, function (options, callback) {
+                    callback(new Error('lint failed'));
+                }, function (valid) {
+                    assert.isFalse(valid);
+                    completed = true;
+                });
+            }, 'warning');
+            assert.isTrue(completed);
         });
     });
 });

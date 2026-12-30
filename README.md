@@ -72,9 +72,9 @@ In order to use this library, just run the following npm install command:
 npm install --save-dev grunt-markdownlint
 ```
 
-This library requires Node.js `^20.19.0 || ^22.13.0 || >=24`.
+This library requires Node.js `>=22`.
 It installs markdownlint as a runtime dependency. npm overrides in this repository
-do not apply to consumers; consumers can override `katex` to `0.18.2` in their
+do not apply to consumers; consumers can override `katex` to `0.19.6` in their
 own root package to address the upstream advisory.
 
 ## API Documentation
@@ -82,12 +82,15 @@ See full docs at: [API Docs](docs/api.md)
 
 ## Contributing
 See [contributing guide](.github/CONTRIBUTING.md)
+The development dependencies require Node.js 22.22.2+ or 24.15.0+ on those
+release lines.
 
 <a name="history"></a>
 ## Release History
 
 | Date        | Version | Description |
 | ----------- | ------- | ----------- |
+| 2026-12-30  | v5.0.0  | Breaking: require Node.js 22+; upgrade markdownlint from 0.40 to 0.42, format its new results and remove the `resultVersion` option; upgrade development dependencies. |
 | 2026-12-30  | v4.0.0  | Breaking: require Node.js 20.19+, 22.13+ or 24+; upgrade runtime markdownlint from 0.27 to 0.40 with changed rules and parsing behavior. |
 | 2022-12-28  | v3.1.6  | Upgrade markdownlint version |
 | 2022-08-06  | v3.1.5  | Upgrade markdownlint version |
