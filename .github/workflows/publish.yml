@@ -13,7 +13,7 @@ permissions:
   id-token: write
 concurrency:
   group: npm-publish
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
