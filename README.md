@@ -1,6 +1,6 @@
 # grunt-markdownlint
 
-[![NPM Version](http://img.shields.io/npm/v/grunt-markdownlint.svg?style=flat)](https://www.npmjs.org/package/grunt-markdownlint) [![CI](https://github.com/sagiegurari/grunt-markdownlint/workflows/CI/badge.svg?branch=master)](https://github.com/sagiegurari/grunt-markdownlint/actions) [![Coverage Status](https://coveralls.io/repos/sagiegurari/grunt-markdownlint/badge.svg)](https://coveralls.io/r/sagiegurari/grunt-markdownlint) [![Known Vulnerabilities](https://snyk.io/test/github/sagiegurari/grunt-markdownlint/badge.svg)](https://snyk.io/test/github/sagiegurari/grunt-markdownlint) [![Inline docs](http://inch-ci.org/github/sagiegurari/grunt-markdownlint.svg?branch=master)](http://inch-ci.org/github/sagiegurari/grunt-markdownlint) [![License](https://img.shields.io/npm/l/grunt-markdownlint.svg?style=flat)](https://github.com/sagiegurari/grunt-markdownlint/blob/master/LICENSE) [![Total Downloads](https://img.shields.io/npm/dt/grunt-markdownlint.svg?style=flat)](https://www.npmjs.org/package/grunt-markdownlint)
+[![NPM Version](https://img.shields.io/npm/v/grunt-markdownlint.svg?style=flat)](https://www.npmjs.org/package/grunt-markdownlint) [![CI](https://github.com/sagiegurari/grunt-markdownlint/workflows/CI/badge.svg?branch=master)](https://github.com/sagiegurari/grunt-markdownlint/actions) [![Coverage Status](https://coveralls.io/repos/sagiegurari/grunt-markdownlint/badge.svg)](https://coveralls.io/r/sagiegurari/grunt-markdownlint) [![Known Vulnerabilities](https://snyk.io/test/github/sagiegurari/grunt-markdownlint/badge.svg)](https://snyk.io/test/github/sagiegurari/grunt-markdownlint) [![Inline docs](https://inch-ci.org/github/sagiegurari/grunt-markdownlint.svg?branch=master)](https://inch-ci.org/github/sagiegurari/grunt-markdownlint) [![License](https://img.shields.io/npm/l/grunt-markdownlint.svg?style=flat)](https://github.com/sagiegurari/grunt-markdownlint/blob/master/LICENSE) [![Total Downloads](https://img.shields.io/npm/dt/grunt-markdownlint.svg?style=flat)](https://www.npmjs.org/package/grunt-markdownlint)
 
 > A grunt task for markdown style checker and lint tool.
 
@@ -72,7 +72,10 @@ In order to use this library, just run the following npm install command:
 npm install --save-dev grunt-markdownlint
 ```
 
-This library requires Node.js 20.19.0+, 22.13.0+, or 24+.
+This library requires Node.js `^20.19.0 || ^22.13.0 || >=24`.
+It installs markdownlint as a runtime dependency. npm overrides in this repository
+do not apply to consumers; consumers can override `katex` to `0.18.2` in their
+own root package to address the upstream advisory.
 
 ## API Documentation
 See full docs at: [API Docs](docs/api.md)
@@ -85,6 +88,7 @@ See [contributing guide](.github/CONTRIBUTING.md)
 
 | Date        | Version | Description |
 | ----------- | ------- | ----------- |
+| 2026-12-30  | v4.0.0  | Breaking: require Node.js 20.19+, 22.13+ or 24+; upgrade runtime markdownlint from 0.27 to 0.40 with changed rules and parsing behavior. |
 | 2022-12-28  | v3.1.6  | Upgrade markdownlint version |
 | 2022-08-06  | v3.1.5  | Upgrade markdownlint version |
 | 2022-01-04  | v3.1.4  | Upgrade markdownlint version |
