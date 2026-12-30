@@ -52,4 +52,62 @@ describe('Grunt Markdownlint', function () {
 
         taskFunction.call(grunt);
     });
+
+    it('reports real markdownlint errors', function (done) {
+        let warning;
+        const grunt = {
+            registerMultiTask() {},
+            options() {
+                return {
+                    strings: {
+                        'broken.md': '#Heading\n'
+                    }
+                };
+            },
+            fail: {
+                warn(message) {
+                    warning = message;
+                }
+            },
+            async () {
+                return function (valid) {
+                    assert.isFalse(valid);
+                    assert.include(warning, 'broken.md:1 MD018/no-missing-space-atx');
+                    assert.include(warning, '[Context: #Heading]');
+                    done();
+                };
+            }
+        };
+
+        task(grunt).call(grunt);
+    });
+
+    it('lints math with the real markdownlint dependency', function (done) {
+        const grunt = {
+            registerMultiTask() {},
+            options() {
+                return {
+                    strings: {
+                        'math.md': '# Math\n\n$x$ and $y$.\n'
+                    }
+                };
+            },
+            log: {
+                ok() {}
+            },
+            util: {
+                pluralize() {
+                    return 'files';
+                }
+            },
+            async () {
+                return function (valid) {
+                    assert.isTrue(valid);
+                    done();
+                };
+            }
+        };
+
+        task(grunt).call(grunt);
+    });
 });

@@ -72,8 +72,7 @@ Linter.prototype.run = function (grunt, markdownlint, taskDone) {
     //add optional options
     [
         'strings',
-        'frontMatter',
-        'resultVersion'
+        'frontMatter'
     ].forEach(function addOption(option) {
         if (data[option]) {
             options[option] = data[option];
@@ -81,15 +80,33 @@ Linter.prototype.run = function (grunt, markdownlint, taskDone) {
     });
 
     markdownlint(options, function onLintDone(error, result) {
-        const resultString = error || (result || '').toString();
+        const messages = Object.entries(result || {}).flatMap(function formatFile([file, errors]) {
+            return errors.map(function formatError(lintError) {
+                let message = file + ':' + lintError.lineNumber + ' ' +
+                    lintError.ruleNames.join('/') + ' ' + lintError.ruleDescription;
+
+                if (lintError.errorDetail) {
+                    message += ' [Detail: ' + lintError.errorDetail + ']';
+                }
+                if (lintError.errorContext) {
+                    message += ' [Context: ' + lintError.errorContext + ']';
+                }
+
+                return message;
+            });
+        });
+        const resultString = error || messages.join('\n');
 
         if (resultString) {
-            grunt.fail.warn('\n' + resultString + '\n');
+            try {
+                grunt.fail.warn('\n' + resultString + '\n');
+            } finally {
+                done(false);
+            }
         } else {
             grunt.log.ok(filesNumber + ' ' + grunt.util.pluralize(filesNumber, 'file/files') + ' lint free.');
+            done(true);
         }
-
-        done(!error || !resultString);
     });
 };
 

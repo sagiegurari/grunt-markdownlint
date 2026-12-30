@@ -1,9 +1,9 @@
 {
   "name": "grunt-markdownlint",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "A grunt task for markdown style checker and lint tool.",
   "engines": {
-    "node": "^20.19.0 || ^22.13.0 || >=24"
+    "node": ">=22"
   },
   "author": {
     "name": "Sagie Gur-Ari",
@@ -50,7 +50,7 @@
     "prepublishOnly": "npm run lint && npm run jstest"
   },
   "dependencies": {
-    "markdownlint": "^0.40.0"
+    "markdownlint": "^0.42.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -61,14 +61,12 @@
     "jsdoc-to-markdown": "^9.1.3",
     "mocha": "^12.0.3",
     "nyc": "^18.0.0",
-    "stylelint": "^17.16.0",
-    "stylelint-config-standard": "^40.0.0"
+    "stylelint": "^18.3.0",
+    "stylelint-config-standard": "^41.1.0"
   },
   "overrides": {
-    "flat-cache": "6.1.13",
     "glob": "15.0.20",
-    "katex": "0.18.2",
-    "minimatch": "11.0.31",
-    "nopt": "9.0.0"
+    "katex": "0.19.6",
+    "minimatch": "11.0.31"
   }
 }

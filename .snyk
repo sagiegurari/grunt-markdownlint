@@ -4,6 +4,6 @@ ignore:
     - markdownlint > micromark-extension-math > katex:
         reason: >-
           Low severity with no known exploit; no compatible upstream fix is available.
-          The root override uses katex 0.18.2 and passes tests on Node 20 and 22;
+          The root override uses katex 0.19.6 and passes tests on Node 22 and 24;
           consumers can add their own root override.
         expires: '2027-03-29T21:37:00.000Z'
