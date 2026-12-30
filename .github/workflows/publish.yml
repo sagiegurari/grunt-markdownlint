@@ -32,10 +32,10 @@ jobs:
         run: |
           VERSION="$(node -p "require('./package.json').version")"
           if [ "$EVENT_NAME" = release ]; then
-            test "$RELEASE_TAG" = "v$VERSION"
+            test "${RELEASE_TAG#v}" = "$VERSION"
           else
             test "$REF" = refs/heads/master
-            test "$REQUESTED_VERSION" = "$VERSION"
+            test "${REQUESTED_VERSION#v}" = "$VERSION"
           fi
       - run: npm install --global npm@11.21.3
       - run: npm ci
