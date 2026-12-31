@@ -1,5 +1,6 @@
 | Date        | Version | Description |
 | ----------- | ------- | ----------- |
+| 2026-12-31  | v5.0.1  | Require Node.js >=22, CI on Node LTS and latest, upgrade development dependencies |
 | 2026-12-30  | v4.0.0  | Breaking: require Node.js 20.19+, 22.13+ or 24+; upgrade runtime markdownlint from 0.27 to 0.40 with changed rules and parsing behavior; modernize dev tooling, CI and release workflow. |
 | 2022-12-28  | v3.1.6  | Upgrade markdownlint version |
 | 2022-08-06  | v3.1.5  | Upgrade markdownlint version |
